@@ -29,6 +29,7 @@ export function renderTimer(secondsLeft) {
 export function renderPrompt(s) {
   $('prompt-word').textContent = s.current.word;
   $('prompt-meaning').textContent = s.current.meaning;
+  $('prompt-sentence').textContent = s.current.sentence;
 }
 
 export function renderOptions(s, onPick) {

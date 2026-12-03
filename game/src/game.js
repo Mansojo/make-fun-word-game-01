@@ -3,7 +3,7 @@
 // sounds exactly the same. Right answers build a streak and pay a bonus;
 // wrong answers and timeouts cost a life and reset the streak.
 import { PAIRS } from './words.js';
-import { mulberry32, shuffle, pickOthers } from './random.js';
+import { mulberry32, shuffle } from './random.js';
 
 export const ROUNDS = 10;
 export const LIVES = 3;
@@ -54,11 +54,26 @@ export class Game {
   nextRound() {
     if (this.round >= ROUNDS || this.lives <= 0) return this.finish();
     const entry = this.deck[this.round];
-    const wrong = pickOthers(PAIRS.map((p) => p.twin), entry.twin, 3, this.rand);
+    // Wrong options come from the same sound first: other spellings of this
+    // word's family sound right, so they can only be beaten by the sentence.
+    // Fill any leftover slots with random twins from other families — never
+    // the prompt word itself, never the twin, never twice.
+    const sameSound = shuffle(
+      PAIRS.filter((p) => p.family === entry.family && p.word !== entry.word && p.word !== entry.twin).map((p) => p.word),
+      this.rand,
+    );
+    const rest = shuffle(
+      [...new Set(PAIRS.map((p) => p.twin))].filter(
+        (w) => w !== entry.twin && w !== entry.word && !sameSound.includes(w),
+      ),
+      this.rand,
+    );
+    const wrong = [...sameSound, ...rest].slice(0, 3);
     const options = shuffle([entry.twin, ...wrong], this.rand);
     this.current = {
       word: entry.word,
       meaning: entry.meaning,
+      sentence: entry.sentence,
       twin: entry.twin,
       options,
       correctIndex: options.indexOf(entry.twin),
@@ -131,8 +146,10 @@ export class Game {
   }
 
   // Screenshot helpers: jump straight to a mid-game or end state.
-  previewPlay(round, score, streak) {
-    this.start(1);
+  // The play shot uses seed 4 round 3: prompt RIGHT, options RITE / STEEL /
+  // WRIGHT / WRITE — two same-sound distractors, only WRITE fits the sentence.
+  previewPlay(round, score, streak, seed = 4) {
+    this.start(seed);
     this.round = round - 1;
     this.score = score;
     this.streak = streak;

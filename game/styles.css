@@ -195,6 +195,7 @@ kbd {
   color: var(--violet-deep);
 }
 .prompt-meaning { margin: 6px 0 0; font-size: 1.15rem; }
+.prompt-sentence { margin: 12px 0 0; font-size: 1.25rem; font-style: italic; }
 
 .options {
   display: grid;

@@ -94,12 +94,13 @@ document.addEventListener('keydown', (e) => {
   if (n >= 0) pick(n);
 });
 
-// Screenshot states: ?shot=play drops into round 3 mid-game,
-// ?shot=end shows a finished game (780 beats a stored best of 650, so the
-// "New best!" badge shows). Anything else shows the start screen.
+// Screenshot states: ?shot=play drops into round 3 mid-game (seed 4: RIGHT
+// with two same-sound distractors), ?shot=end shows a finished game (780
+// beats a stored best of 650, so the "New best!" badge shows). Anything else
+// shows the start screen.
 if (shot === 'play') {
   game = new Game(onEvent);
-  game.previewPlay(3, 250, 2);
+  game.previewPlay(3, 250, 2, 4);
 } else if (shot === 'end') {
   game = new Game(onEvent);
   game.previewEnd(780, 8, 4, 2, 650);
