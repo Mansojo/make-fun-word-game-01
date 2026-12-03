@@ -1,0 +1,268 @@
+/* Soundalike — design tokens (echo identity: ink, paper, violet, amber) */
+:root {
+  --ink: #1b1b2f;
+  --paper: #fff9ef;
+  --violet: #6c4cf1;
+  --violet-deep: #4e32c8;
+  --amber: #ffb627;
+  --green: #1e9e6a;
+  --red: #e5484d;
+  --muted: #5b5b70;
+  --card: #ffffff;
+  --line: #e8e2d4;
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 16px; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+.stage {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 20px 40px;
+  text-align: center;
+}
+
+.screen[hidden] { display: none; }
+
+/* ---- shared bits ---- */
+.kicker {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--violet);
+}
+
+.title {
+  margin: 0;
+  font-size: 4rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.title-echo { color: var(--violet); }
+.title-small { font-size: 2.4rem; }
+
+.tagline {
+  margin: 10px 0 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+/* soundwave bars under the title: the one memorable element */
+.wave {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  align-items: flex-end;
+  height: 28px;
+  margin-top: 12px;
+}
+.wave span {
+  width: 8px;
+  border-radius: 4px;
+  background: var(--amber);
+}
+.wave span:nth-child(1) { height: 10px; }
+.wave span:nth-child(2) { height: 22px; background: var(--violet); }
+.wave span:nth-child(3) { height: 28px; }
+.wave span:nth-child(4) { height: 16px; background: var(--violet); }
+.wave span:nth-child(5) { height: 26px; }
+.wave span:nth-child(6) { height: 12px; background: var(--violet); }
+.wave span:nth-child(7) { height: 20px; }
+
+/* ---- how to play ---- */
+.howto {
+  margin: 26px auto 0;
+  padding: 20px 24px;
+  max-width: 560px;
+  text-align: left;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+}
+.howto h2 { margin: 0 0 10px; font-size: 1.25rem; }
+.howto ol { margin: 0; padding-left: 22px; }
+.howto li { margin: 6px 0; }
+.controls { margin: 12px 0 0; color: var(--muted); }
+kbd {
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-bottom-width: 3px;
+  border-radius: 6px;
+  background: var(--paper);
+  font-family: inherit;
+  font-weight: 700;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 14px 34px;
+  min-height: 52px;
+  border: none;
+  border-radius: 999px;
+  background: var(--violet);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1.2rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.btn:hover { background: var(--violet-deep); }
+.btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+
+.example { margin-top: 18px; color: var(--muted); }
+
+/* best score: a quiet pill under the start button, only when one exists */
+.best-line { margin: 16px 0 0; font-size: 1.1rem; }
+.best-line strong { color: var(--violet-deep); }
+
+/* new best: one loud badge, only when the player just beat their best */
+.new-best {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 4px 16px;
+  border-radius: 999px;
+  background: var(--amber);
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+.new-best[hidden] { display: none; }
+
+/* ---- play screen ---- */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.stat {
+  flex: 1;
+  padding: 8px 4px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+}
+.stat-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.stat-value { font-size: 1.25rem; font-weight: 800; }
+.lives { color: var(--red); letter-spacing: 2px; }
+
+.timer {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--line);
+}
+.timer-fill {
+  height: 100%;
+  width: 100%;
+  background: var(--amber);
+  transition: width 0.2s linear;
+}
+.timer-fill.low { background: var(--red); }
+
+.prompt {
+  margin: 18px 0;
+  padding: 22px 16px 18px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+}
+.prompt-label { margin: 0; font-weight: 700; color: var(--muted); }
+.prompt-word {
+  margin: 4px 0 0;
+  font-size: 3.6rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+  color: var(--violet-deep);
+}
+.prompt-meaning { margin: 6px 0 0; font-size: 1.15rem; }
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.option {
+  min-height: 64px;
+  padding: 14px 10px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 1.35rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.12s ease, border-color 0.12s ease;
+}
+.option:hover { border-color: var(--violet); transform: translateY(-2px); }
+.option:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.option:disabled { cursor: default; transform: none; }
+.option.correct { background: var(--green); border-color: var(--green); color: #fff; }
+.option.wrong { background: var(--red); border-color: var(--red); color: #fff; }
+.option.dim { opacity: 0.45; }
+
+.feedback {
+  min-height: 1.6em;
+  margin: 14px 0 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+.feedback.good { color: var(--green); }
+.feedback.bad { color: var(--red); }
+
+.dots { display: flex; gap: 8px; justify-content: center; margin-top: 10px; }
+.dots i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.dots i.done { background: var(--violet); }
+.dots i.current { background: var(--amber); }
+
+/* ---- end screen ---- */
+.final-score {
+  margin: 6px 0 0;
+  font-size: 4.2rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--violet-deep);
+}
+.final-rank { margin: 8px 0 0; font-size: 1.4rem; font-weight: 800; }
+.final-stats {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 20px;
+}
+.final-stats .stat { max-width: 150px; }
+
+@media (max-width: 520px) {
+  .title { font-size: 3rem; }
+  .prompt-word { font-size: 2.7rem; }
+  .options { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
